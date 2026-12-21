@@ -55,8 +55,9 @@ jobs:
           path: web/dist
       - name: Install Pebble
         run: |
-          go install github.com/letsencrypt/pebble/v2/cmd/pebble@latest
-          go install github.com/letsencrypt/pebble/v2/cmd/pebble-challtestsrv@latest
+          # v2.10.3
+          go install github.com/letsencrypt/pebble/v2/cmd/pebble@5caaab384f267491d407b1ecaf2286cb69078fc4
+          go install github.com/letsencrypt/pebble/v2/cmd/pebble-challtestsrv@5caaab384f267491d407b1ecaf2286cb69078fc4
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go test ./...
